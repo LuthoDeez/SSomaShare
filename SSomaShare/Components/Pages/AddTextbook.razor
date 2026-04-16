@@ -1,0 +1,54 @@
+﻿@page "/add-textbook"
+@using System.ComponentModel.DataAnnotations
+
+<h3>Add Textbook</h3>
+
+<EditForm Model="book" OnValidSubmit="HandleSubmit" FormName="addTextbookForm">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div>
+        <label>Title:</label>
+        <InputText @bind-Value="book.Title" />
+        <ValidationMessage For="@(() => book.Title)" />
+    </div>
+
+    <div>
+        <label>Author:</label>
+        <InputText @bind-Value="book.Author" />
+        <ValidationMessage For="@(() => book.Author)" />
+    </div>
+
+    <div>
+        <label>Price:</label>
+        <InputNumber @bind-Value="book.Price" />
+        <ValidationMessage For="@(() => book.Price)" />
+    </div>
+
+    <button type="submit">Add Book</button>
+</EditForm>
+
+<p>@message</p>
+
+@code {
+    string message = "";
+
+    Book book = new Book();
+
+    void HandleSubmit()
+    {
+        message = "Book added successfully!";
+    }
+
+    public class Book
+    {
+        [Required]
+        public string Title { get; set; }
+
+        [Required]
+        public string Author { get; set; }
+
+        [Range(1, 10000)]
+        public decimal Price { get; set; }
+    }
+}
